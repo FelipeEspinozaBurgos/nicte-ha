@@ -1,0 +1,121 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicte-Ha - Revive Mayan Roots in Every Seed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJn6HwzitXBJ9X08D9PxIxOsP0MxaxKy2abmYF2NpqbYN5HRYm6q7nDubyaQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Fixed map background for scroll-driven interaction -->
+    <div id="map"></div>
+
+    <!-- Hero / Entrance Section -->
+    <header class="hero section">
+        <div class="logo-container">
+            <!-- Central graphic element: SVG of corn opening with human silhouettes -->
+            <svg id="corn-svg" viewBox="0 0 200 300" aria-label="Ear of corn opening to reveal human silhouettes">
+                <!-- Corn husk in Ya'ax Green -->
+                <path d="M100 0 L50 100 L100 300 L150 100 Z" fill="#228B22" />
+                <!-- Opening effect with kernels in Corn Yellow -->
+                <circle cx="80" cy="150" r="15" fill="#FFD700" />
+                <circle cx="120" cy="150" r="15" fill="#FFD700" />
+                <circle cx="100" cy="180" r="15" fill="#FFD700" />
+                <!-- Human silhouettes (male and female) emerging, subtle in Brown Earth -->
+                <path d="M70 200 Q80 250 70 300" stroke="#8B4513" stroke-width="5" fill="none" /> <!-- Male silhouette line -->
+                <path d="M130 200 Q120 250 130 300" stroke="#8B4513" stroke-width="5" fill="none" /> <!-- Female silhouette line -->
+            </svg>
+            <h1>Nicte-Ha</h1>
+            <p>Revive Mayan roots in every seed</p>
+        </div>
+        <button class="cta" aria-label="Explore Nicte-Ha">Explore Nicte-Ha</button>
+    </header>
+
+    <main>
+        <!-- Philosophy and Mission Section -->
+        <section class="philosophy section">
+            <h2>Philosophy and Mission</h2>
+            <p>We believe in the maize as the origin of humanity according to the Popol Vuh, balancing tradition with sustainability. Our mission is to offer sustainable rural tourism and agrotourism experiences that connect visitors with Yucatecan nature, culture, and traditional agricultural practices, promoting learning, environmental conservation, and family and community economic development.</p>
+            <!-- Placeholder for image -->
+            <img src="https://via.placeholder.com/800x400?text=Cornfield" alt="Cornfield at Nicte-Ha ranch" loading="lazy">
+        </section>
+
+        <!-- Experiences Section -->
+        <section class="experiences section">
+            <h2>Experiences</h2>
+            <ul>
+                <li>Harvesting maize and other crops in the milpa.</li>
+                <li>Interaction with farm animals.</li>
+                <li>Workshops on traditional Mayan practices.</li>
+                <li>Tastings of local products.</li>
+                <li>Mayan narratives and storytelling around the fire.</li>
+            </ul>
+            <!-- Placeholder for image -->
+            <img src="https://via.placeholder.com/800x400?text=Animal+Interaction" alt="Visitors interacting with animals" loading="lazy">
+        </section>
+
+        <!-- Sustainability and Values Section -->
+        <section class="sustainability section">
+            <h2>Sustainability and Values</h2>
+            <ol>
+                <li>Sostenibilidad: Care for and responsibly use natural resources.</li>
+                <li>Identidad cultural: Promote pride and respect for Mayan and Yucatecan traditions.</li>
+                <li>Hospitalidad: Provide warm, close, and family-like attention.</li>
+                <li>Educación: Foster learning about agriculture, environment, and local culture.</li>
+                <li>Trabajo comunitario: Promote family and community participation.</li>
+                <li>Respeto por la naturaleza: Maintain balance between agricultural production and ecological conservation.</li>
+                <li>Autenticidad: Offer real experiences based on rural life and ancestral wisdom.</li>
+            </ol>
+            <!-- Placeholder for image -->
+            <img src="https://via.placeholder.com/800x400?text=Sustainable+Practices" alt="Sustainable farming practices" loading="lazy">
+        </section>
+
+        <!-- Ideal Audience Section -->
+        <section class="audience section">
+            <h2>Our Ideal Visitor</h2>
+            <p>Like Ana Torres, urban tourists seeking authentic connections with Mayan roots and nature, escaping mass tourism for educational and sustainable experiences.</p>
+            <!-- Placeholder for image -->
+            <img src="https://via.placeholder.com/800x400?text=Visitor+Profile" alt="Ideal visitor enjoying the ranch" loading="lazy">
+        </section>
+
+        <!-- Location Section (interacts with the map) -->
+        <section class="location section">
+            <h2>Location</h2>
+            <p>Our family ranch is located in Izamal, Yucatán, Mexico. Explore the interactive map below to find us.</p>
+            <!-- The main map is background, but here we can add a marker via JS -->
+            <!-- Placeholder for nearby cenote image -->
+            <img src="https://via.placeholder.com/800x400?text=Nearby+Cenote" alt="Nearby cenote in Yucatán" loading="lazy">
+        </section>
+
+        <!-- Reservations and Contact Section -->
+        <section class="contact section">
+            <h2>Reservations and Contact</h2>
+            <form action="#" method="post" aria-label="Contact Form">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" required></textarea>
+                <button type="submit">Send</button>
+            </form>
+            <p>WhatsApp: +52-XXX-XXX-XXXX</p>
+            <p>Social Media: @NicteHa (Instagram, Facebook)</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Family-owned ranch in Izamal, Yucatán. © 2026 Nicte-Ha.</p>
+    </footer>
+
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-rtMV6ks+fAH7MBVmlFF0y4Yaac6lePR/+XkL2/9bS4m4F3doReqJ8L18tw4F3hXa4mt6zDpW7zCXifZV7y6pVA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBLowHZoeTm9DZ3zMSws9MFGUoz6TTzy5qiFYzXwH4WBDKxQ9BHG5x5q+C/SuSTso0A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLK6ihS5/FeYqOdS4qG+NUyK1mtLU75T PMEze9Donup0jiiG9f1Dfyg5Ouy5lnQTuKPYE7y6sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
+    <script src="../js/script.js"></script>
+</body>
+</html>
