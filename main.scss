@@ -371,12 +371,12 @@ body {
     transition: var(--theme-transition);
 
     &:focus-visible {
-        outline: 2px solid var(--brand-yellow);
+        outline: 2px solid var(--text-primary);
         outline-offset: 3px;
         border-radius: 999px;
     }
 }
-
+// El "track" es la barra ovalada que forma el fondo del toggle, dentro de la cual se mueve el "thumb"
 .theme-toggle__track {
     position: relative;
     width: 52px;
@@ -386,7 +386,7 @@ body {
     border: 2px solid var(--brand-green);
     transition: var(--theme-transition);
 }
-
+// El "thumb" es el círculo que se mueve dentro del track para indicar el estado (claro/oscuro)
 .theme-toggle__thumb {
     position: absolute;
     top: 2px;
@@ -419,10 +419,11 @@ body {
     opacity: 0;
     transform: rotate(-30deg) scale(0.6);
 }
+// ________________________
+// Estados para tema oscuro
 
 body.dark-theme .theme-toggle__thumb {
     transform: translateX(24px);
-    box-shadow: 0 0 0 2px var(--brand-yellow);
 }
 
 body.dark-theme .theme-toggle__icon--sun {
@@ -433,12 +434,17 @@ body.dark-theme .theme-toggle__icon--sun {
 body.dark-theme .theme-toggle__icon--moon {
     opacity: 1;
     transform: rotate(0) scale(1);
-    color: var(--brand-yellow);
 }
 
 body.dark-theme .theme-toggle__track {
     background: var(--surface-muted);
     border-color: var(--brand-green);
+}
+// modificación footer para tema oscuro
+body.dark-theme .site-footer {
+    background: var(--surface-muted);
+    border-color: var(--brand-green);
+    color: var(--text-primary);
 }
 
 .theme-toggle__text {
@@ -1167,7 +1173,7 @@ body.dark-theme .theme-toggle__track {
 .site-footer {
     text-align: center;
     padding: 24px 16px;
-    background: var(--yaax);
+    background: var(--yaax-dark);
     color: var(--blanco);
     font-size: 0.9rem;
 
