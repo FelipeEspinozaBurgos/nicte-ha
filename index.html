@@ -1,85 +1,161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nicte-Ha — Revive Mayan Roots in Every Seed</title>
-    <meta name="description" content="Authentic family agrotourism experience in Izamal, Yucatán. Connect with Mayan roots, nature, and sustainable farming at Nicte-Ha Ranch.">
-    <meta property="og:title" content="Nicte-Ha — Family Agrotourism in Izamal">
-    <meta property="og:description" content="Hands-on Mayan agrotourism: milpa, workshops, tastings, and storytelling in Yucatán.">
+    <title>Nicte-Ha — Raíces Mayas Vivas | Agroturismo en Izamal</title>
+    <meta name="description" content="Primer referente agroturístico familiar en Izamal, Yucatán. Revive las raíces mayas en cada semilla.">
+    <meta property="og:title" content="Nicte-Ha — Raíces Mayas Vivas">
+    <meta property="og:description" content="Agroturismo auténtico en Izamal: milpa, talleres mayas y experiencias familiares.">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="en_US">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <meta property="og:locale" content="es_MX">
+    <link rel="icon" href="assets/isotipo-padd verde.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="main_old.css">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('nicteha-theme') === 'dark') {
+                    document.documentElement.classList.add('dark-theme');
+                }
+            } catch (e) { /* localStorage no disponible */ }
+        })();
+    </script>
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <!-- Fixed interactive map background -->
-    <div id="map"></div>
-    <!-- Hero / Entrance Section -->
-    <header class="hero section">
-        <div class="logo-container">
-            <!-- Central graphic element: SVG of corn opening with human silhouettes -->
-            <svg id="corn-svg" width="200" height="260" viewBox="0 0 200 300" aria-label="Ear of corn opening to reveal human silhouettes">
-                <!-- Corn husk in Ya'ax Green -->
-                <path d="M100 20 L50 110 L65 180 L55 240 L100 290 L145 240 L135 180 L150 110 Z" fill="#228B22" />
-                <!-- Opening effect with kernels in Corn Yellow -->
-                <circle cx="75" cy="155" r="17" fill="#DAA520" />
-                <circle cx="100" cy="145" r="19" fill="#DAA520" />
-                <circle cx="125" cy="158" r="16" fill="#DAA520" />
-                <circle cx="90" cy="185" r="14" fill="#DAA520" />
-                <circle cx="110" cy="190" r="15" fill="#DAA520" />
-                <!-- Human silhouettes (male and female) emerging -->
-                <path d="M72 205 Q82 245 70 285" stroke="#8B4513" stroke-width="7" stroke-linecap="round" fill="none" />
-                <path d="M128 205 Q118 245 130 285" stroke="#8B4513" stroke-width="7" stroke-linecap="round" fill="none" />
-            </svg>
-            
-            <h1>Nicte-Ha</h1>
-            <p class="tagline">Revive Mayan roots in every seed</p>
-        </div>
-        
-        <div class="hero-content">
-            <p class="hero-subtitle">Family Agrotourism Experience in Izamal, Yucatán</p>
-            <button class="cta" aria-label="Explore Nicte-Ha">Explore the Ranch 🌾</button>
-        </div>
+    <script>
+        if (document.documentElement.classList.contains('dark-theme')) {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-        <!-- Scroll indicator -->
-        <div class="scroll-hint">
-            <span class="material-symbols-outlined">keyboard_double_arrow_down</span>
-            <p>Scroll to begin your journey</p>
-        </div>
+    <!-- Header: extendido en superficie (top) → minimizado al hacer scroll -->
+    <div class="site-header-shell" id="site-header-shell" aria-hidden="true"></div>
+    <header class="site-header" id="site-header">
+        <a href="#" class="site-header__brand" aria-label="Nicte-Ha inicio">
+            <img src="assets/isologo-padd-Horizontal negativo.png" alt="Logo de Nicte-Ha" width="180" height="59">
+            <span class="site-header__name"></span>
+        </a>
+        <p class="site-header__slogan">Revive las raíces mayas en cada semilla</p>
+        <button type="button" class="site-header__menu" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
     </header>
 
-    <main class="main" id="main-content">
-        <!-- Philosophy and Mission Section -->
-        <section class="philosophy section">
-            <div class="section-header">
-                <span class="material-symbols-outlined section-icon">nature</span>
-                <h2>Philosophy & Mission</h2>
-            </div>
-            
-            <div class="content-grid">
-                <div class="text-content">
-                    <p>We believe in maize as the origin of humanity, as told in the sacred Popol Vuh. At Nicte-Ha, we honor this ancestral wisdom by balancing ancient Mayan traditions with modern sustainability.</p>
-                    
-                    <p>Our mission is to offer genuine agrotourism experiences that connect visitors with Yucatecan nature, culture, and traditional farming practices. Through meaningful activities, we promote environmental conservation, cultural pride, and economic development for our local families.</p>
-                    
-                    <p>Here, every seed tells a story. Every harvest is an opportunity to revive our Mayan roots and share them with the world.</p>
-                </div>
-                
-                <div class="image-container">
-                    <img src="assets/bgc_ai_img_1.png" 
-                        alt="Traditional milpa at sunrise in Izamal, Yucatán" 
-                        loading="lazy">
-                    <div class="image-caption">Our milpa — where tradition and life begin</div>
-                </div>
-            </div>
-        </section>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Secciones" hidden>
+        <button type="button" class="mobile-nav__close" id="menu-close" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <div class="mobile-nav__theme">
+            <span class="mobile-nav__theme-label">Apariencia</span>
+            <button type="button" class="theme-toggle js-theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro (Modo Noche en el Cenote)">
+                <span class="theme-toggle__track" aria-hidden="true">
+                    <span class="theme-toggle__thumb">
+                        <span class="material-symbols-outlined theme-toggle__icon theme-toggle__icon--sun">light_mode</span>
+                        <span class="material-symbols-outlined theme-toggle__icon theme-toggle__icon--moon">dark_mode</span>
+                    </span>
+                </span>
+                <span class="theme-toggle__text">Claro</span>
+            </button>
+        </div>
+        <ul class="mobile-nav__list" role="list"></ul>
+    </nav>
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
 
-        <!-- Experiences Section -->
-        <section class="experiences section section--wide">
+    <!-- Hero -->
+    <section class="hero-banner" id="hero-banner">
+        <img src="assets/bgc_ai_img_1.png" alt="Milpa al amanecer con el convento amarillo de Izamal al fondo" width="1200" height="600">
+        <div class="hero-banner__overlay">
+            <h1>Nicte-Ha: Raíces Mayas Vivas</h1>
+            <p>Agroturismo familiar en Izamal — conecta con la milpa, la cultura maya y la tierra yucateca.</p>
+        </div>
+    </section>
+    
+
+    <!-- Tabs -->
+    <nav class="tab-nav" aria-label="Navegación principal">
+        <div class="tab-nav__inner" role="tablist">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-resumen" id="tab-resumen" data-tab="resumen">
+                <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+                Resumen
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-marca" id="tab-marca" data-tab="marca">
+                <span class="material-symbols-outlined" aria-hidden="true">fingerprint</span>
+                Marca
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mercado" id="tab-mercado" data-tab="mercado">
+                <span class="material-symbols-outlined" aria-hidden="true">trending_up</span>
+                Mercado
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-operaciones" id="tab-operaciones" data-tab="operaciones">
+                <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+                Operaciones
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-finanzas" id="tab-finanzas" data-tab="finanzas">
+                <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+                Finanzas
+            </button>
+            <!-- <div class="tab-nav__theme" role="group" aria-label="Tema de color">
+                <button type="button" class="theme-toggle js-theme-toggle" aria-pressed="false" aria-label="Activar modo oscuro (Modo Noche en el Cenote)">
+                    <span class="theme-toggle__track" aria-hidden="true">
+                        <span class="theme-toggle__thumb">
+                            <span class="material-symbols-outlined theme-toggle__icon theme-toggle__icon--sun">light_mode</span>
+                            <span class="material-symbols-outlined theme-toggle__icon theme-toggle__icon--moon">dark_mode</span>
+                        </span>
+                    </span>
+                    <span class="theme-toggle__text visually-hidden">Tema</span>
+                </button>
+            </div> -->
+        </div>
+    </nav>
+
+    <main class="dashboard" id="main-content">
+
+        <!-- RESUMEN -->
+        <section id="panel-resumen" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-resumen">
+            <p class="panel-lead">Creemos en el maíz como origen de la humanidad, tal como narra el Popol Vuh. En Nicte-Ha honramos esa sabiduría ancestral con sostenibilidad y hospitalidad familiar.</p>
+
+            <div class="bento-grid bento-grid--stats">
+                <article class="stat-card">
+                    <span class="stat-card__label">Identidad de Marca</span>
+                    <strong class="stat-card__value">Consolidada</strong>
+                    <p class="stat-card__desc">Valores, visión y misión alineados al legado maya.</p>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-card__label">Experiencias</span>
+                    <strong class="stat-card__value">5+</strong>
+                    <p class="stat-card__desc">Actividades auténticas en milpa, talleres y fogata.</p>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-card__label">Público Objetivo</span>
+                    <strong class="stat-card__value">"Ana Torres"</strong>
+                    <p class="stat-card__desc">Turista urbano buscando desconexión auténtica.</p>
+                </article>
+            </div>
+
+            <div class="bento-grid bento-grid--split">
+                <article class="panel-card panel-card--analysis">
+                    <h2 class="panel-card__title">
+                        <span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>
+                        Filosofía y Misión
+                    </h2>
+                    <p>Nuestra misión es ofrecer agroturismo genuino que conecte a los visitantes con la naturaleza yucateca, la cultura y las prácticas agrícolas tradicionales.</p>
+                    <ol class="numbered-list">
+                        <li><strong>Coherencia narrativa:</strong> Cada semilla cuenta una historia del legado maya y el Popol Vuh.</li>
+                        <li><strong>Experiencia vivencial:</strong> Aprendizaje hands-on en milpa, animales, talleres y degustaciones familiares.</li>
+                    </ol>
+                </article>
+                <article class="panel-card panel-card--mission">
+                    <h2 class="panel-card__title">Misión Central</h2>
+                    <blockquote>Revivir las raíces mayas en cada semilla y compartirlas con el mundo mediante experiencias reales, sostenibles y familiares.</blockquote>
+                    <img src="assets/bgc_ai_img_3.png" alt="Maíz criollo en la milpa de Nicte-Ha" loading="lazy">
+                </article>
+            </div>
+            <!-- experiences section -->
+            <section class="experiences section section--wide" style="opacity: 1; transform: none;">
             <div class="section-header">
                 <span class="material-symbols-outlined section-icon">agriculture</span>
                 <h2>Our Experiences</h2>
@@ -127,19 +203,112 @@
                 </ul>
 
                 <aside class="section-aside">
-                    <img src="assets/bgc_ai_img_2.png"
-                        alt="Visitors participating in maize harvest at Nicte-Ha ranch"
-                        loading="lazy">
+                    <img src="assets/bgc_ai_img_2.png" alt="Visitors participating in maize harvest at Nicte-Ha ranch" loading="lazy">
                     <p class="image-caption">Living the authentic rural experience</p>
                 </aside>
             </div>
         </section>
+            
+        </section>
 
-        <!-- Sustainability and Values Section -->
-        <section class="sustainability section section--wide">
+        <!-- MARCA -->
+        <section id="panel-marca" class="tab-panel" role="tabpanel" aria-labelledby="tab-marca" hidden>
+            <div class="bento-grid bento-grid--brand-top">
+                <article class="panel-card panel-card--palette">
+                    <h2 class="panel-card__title">Identidad Visual</h2>
+                    <ul class="color-swatches" role="list">
+                        <li>
+                            <span class="color-swatches__chip" style="background:#228B22"></span>
+                            <div>
+                                <strong>Verde Ya'ax</strong>
+                                <span>#228B22 — Color primario</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="color-swatches__chip" style="background:#DAA520"></span>
+                            <div>
+                                <strong>Amarillo Maíz</strong>
+                                <span>#DAA520 — Acento cálido</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="color-swatches__chip" style="background:#8B4513"></span>
+                            <div>
+                                <strong>Tierra Marrón</strong>
+                                <span>#8B4513 — Texto y raíces</span>
+                            </div>
+                        </li>
+                    </ul>
+                </article>
+                <article class="panel-card panel-card--logo-box">
+                    <div class="logo-preview">
+                        <img src="assets/isologo-no-padd-horizontal.png" alt="Logo de Nicte-Ha" width="100%" height="auto">
+                    </div>
+                    <div>
+                        <strong class="logo-preview__name">Nicte-Ha</strong>
+                        <span>Raíces Mayas Vivas</span>
+                    </div>
+                    <p class="logo-preview__quote">"El maíz nos dio la vida; nosotros le devolvemos el cuidado y la memoria."</p>
+                </article>
+            </div>
+
+            <h2 class="subsection-title">Valores del Rancho</h2>
+            <div class="bento-grid bento-grid--values-mini">
+                <article class="mini-card mini-card--green">
+                    <span class="material-symbols-outlined">recycling</span>
+                    <strong>Sostenibilidad</strong>
+                </article>
+                <article class="mini-card mini-card--peach">
+                    <span class="material-symbols-outlined">temple_hindu</span>
+                    <strong>Identidad Maya</strong>
+                </article>
+                <article class="mini-card mini-card--blue">
+                    <span class="material-symbols-outlined">favorite</span>
+                    <strong>Hospitalidad</strong>
+                </article>
+                <article class="mini-card mini-card--yellow">
+                    <span class="material-symbols-outlined">school</span>
+                    <strong>Educación</strong>
+                </article>
+            </div>
+
+            <article class="panel-card panel-card--personality">
+                <h2 class="panel-card__title">Personalidad de Marca</h2>
+                <p class="personality-quote">Voz cálida, cercana y orgullosa de sus raíces: como un abuelo maya que te invita a la milpa con una sonrisa y una historia.</p>
+                <div class="personality-scale">
+                    <span>Informal</span>
+                    <div class="personality-scale__track" role="presentation"><span class="personality-scale__fill" style="width:38%"></span></div>
+                    <span>Profesional</span>
+                </div>
+                <p class="personality-note">Tono equilibrado: auténtico y familiar, con estándares claros de seguridad y calidad.</p>
+            </article>
+            <!-- philosofy section -->
+            <section class="philosophy section" style="opacity: 1; transform: none;">
+            <div class="section-header">
+                <span class="material-symbols-outlined section-icon">nature</span>
+                <h2>Philosophy &amp; Mission</h2>
+            </div>
+            
+            <div class="content-grid">
+                <div class="text-content">
+                    <p>We believe in maize as the origin of humanity, as told in the sacred Popol Vuh. At Nicte-Ha, we honor this ancestral wisdom by balancing ancient Mayan traditions with modern sustainability.</p>
+                    
+                    <p>Our mission is to offer genuine agrotourism experiences that connect visitors with Yucatecan nature, culture, and traditional farming practices. Through meaningful activities, we promote environmental conservation, cultural pride, and economic development for our local families.</p>
+                    
+                    <p>Here, every seed tells a story. Every harvest is an opportunity to revive our Mayan roots and share them with the world.</p>
+                </div>
+                
+                <div class="image-container">
+                    <img src="assets/bgc_ai_img_1.png" alt="Traditional milpa at sunrise in Izamal, Yucatán" loading="lazy">
+                    <div class="image-caption">Our milpa — where tradition and life begin</div>
+                </div>
+            </div>
+        </section>
+        <!-- sustainability section -->
+        <section class="sustainability section section--wide" style="opacity: 1; transform: none;">
             <div class="section-header">
                 <span class="material-symbols-outlined section-icon">eco</span>
-                <h2>Sustainability & Values</h2>
+                <h2>Sustainability &amp; Values</h2>
             </div>
 
             <p class="section-intro">At Nicte-Ha everything we do is guided by deep respect for the land, our ancestors, and future generations. These are the principles that define us as a family:</p>
@@ -198,16 +367,82 @@
                 </div>
 
                 <aside class="section-aside">
-                    <img src="assets/bgc_ai_img_3.png"
-                        alt="Sustainable practices at Nicte-Ha family ranch"
-                        loading="lazy">
+                    <img src="assets/bgc_ai_img_3.png" alt="Sustainable practices at Nicte-Ha family ranch" loading="lazy">
                     <p class="image-caption">Living in harmony with the land</p>
                 </aside>
             </div>
         </section>
+        </section>
 
-        <!-- Ideal Audience Section -->
-        <section class="audience section">
+        <!-- MERCADO -->
+        <section id="panel-mercado" class="tab-panel" role="tabpanel" aria-labelledby="tab-mercado" hidden>
+            <div class="bento-grid bento-grid--market-top">
+                <article class="panel-card">
+                    <h2 class="panel-card__title">
+                        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                        Matriz Competitiva
+                    </h2>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Competidor</th>
+                                    <th>Fortaleza</th>
+                                    <th>Debilidad</th>
+                                    <th>Oportunidad Nicte-Ha</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tours masivos Mérida</td>
+                                    <td>Logística y volumen</td>
+                                    <td>Poca inmersión cultural</td>
+                                    <td>Experiencia íntima familiar</td>
+                                </tr>
+                                <tr>
+                                    <td>Haciendas boutique</td>
+                                    <td>Estética premium</td>
+                                    <td>Alto costo, poco agro</td>
+                                    <td>Hands-on en milpa real</td>
+                                </tr>
+                                <tr>
+                                    <td>Parques temáticos</td>
+                                    <td>Entretenimiento</td>
+                                    <td>Artificial, sin legado</td>
+                                    <td>Popol Vuh y narrativa viva</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="panel-card panel-card--persona">
+                    <span class="badge">Buyer Persona</span>
+                    <div class="persona-header">
+                        <div class="persona-avatar" aria-hidden="true">AT</div>
+                        <div>
+                            <strong>Ana Torres</strong>
+                            <span>32 años, CDMX, profesional urbana</span>
+                        </div>
+                    </div>
+                    <p><strong class="text-yaax">Motivación:</strong> Escapar del turismo masivo, reconectar con la naturaleza y enseñar a sus hijos sus raíces.</p>
+                    <p><strong class="text-yaax">Dolor:</strong> Tours impersonales, poco tiempo en contacto real con familias locales y la tierra.</p>
+                </article>
+            </div>
+
+            <article class="panel-card panel-card--panorama">
+                <div class="panorama__content">
+                    <h2>Panorama Turístico en Izamal</h2>
+                    <p>Izamal, Pueblo Mágico, combina historia maya, cenotes y turismo cultural sostenible — el escenario ideal para agroturismo auténtico.</p>
+                    <div class="panorama__stats">
+                        <div><strong>+12%</strong><span>Turismo nacional</span></div>
+                        <div><strong>+19%</strong><span>Turismo internacional</span></div>
+                    </div>
+                    <p class="panorama__source">Fuente: tendencias sectoriales 2025-2026 · Oportunidad de nicho familiar</p>
+                </div>
+                <img src="assets/bgc_ai_img_4.png" alt="Familia disfrutando experiencia en el rancho" loading="lazy">
+            </article>
+            <!-- audience section -->
+            <section class="audience section" style="opacity: 1; transform: none;">
             <div class="section-header">
                 <span class="material-symbols-outlined section-icon">person_search</span>
                 <h2>Our Ideal Visitor</h2>
@@ -254,17 +489,92 @@
                     <p class="highlight">If you are looking for more than just a tour — if you want to feel part of the land and the Mayan legacy — Nicte-Ha is the place for you.</p>
                 </div>
                 
-                <div class="image-container">
-                    <img src="assets/bgc_ai_img_4.png" 
-                        alt="Visitor like Ana Torres enjoying a genuine experience at Nicte-Ha" 
-                        loading="lazy">
-                    <div class="image-caption">Welcome home, traveler</div>
-                </div>
             </div>
         </section>
+        </section>
 
-        <!-- Location Section -->
-        <section class="location section">
+        <!-- OPERACIONES -->
+        <section id="panel-operaciones" class="tab-panel" role="tabpanel" aria-labelledby="tab-operaciones" hidden>
+            <div class="bento-grid bento-grid--ops">
+                <article class="panel-card">
+                    <h2 class="panel-card__title">Equipo Fundador</h2>
+                    <ul class="team-list" role="list">
+                        <li>
+                            <span class="material-symbols-outlined team-list__icon team-list__icon--1">person</span>
+                            <div><strong>Vanessa Sánchez</strong><span>Administración</span></div>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined team-list__icon team-list__icon--2">hiking</span>
+                            <div><strong>Felipe Burgos</strong><span>Guía &amp; Socio</span></div>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined team-list__icon team-list__icon--3">calculate</span>
+                            <div><strong>Lucy Burgos</strong><span>Contaduría</span></div>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined team-list__icon team-list__icon--4">photo_camera</span>
+                            <div><strong>Felipe Espinoza</strong><span>Creador Digital</span></div>
+                        </li>
+                    </ul>
+                </article>
+                <article class="panel-card">
+                    <h2 class="panel-card__title">
+                        <span class="material-symbols-outlined" aria-hidden="true">checklist</span>
+                        Catálogo de Experiencias
+                    </h2>
+                    <div class="bento-grid bento-grid--catalog">
+                        <article class="catalog-card">
+                            <span class="material-symbols-outlined">grass</span>
+                            <strong>Recolección en Milpa</strong>
+                            <p>Maíz, frijol y calabaza con tus propias manos.</p>
+                        </article>
+                        <article class="catalog-card">
+                            <span class="material-symbols-outlined">hive</span>
+                            <strong>Abejas &amp; Miel</strong>
+                            <p>Extracción natural y degustación familiar.</p>
+                        </article>
+                        <article class="catalog-card">
+                            <span class="material-symbols-outlined">pets</span>
+                            <strong>Animales de Granja</strong>
+                            <p>Cuidado responsable de gallinas y ovejas.</p>
+                        </article>
+                        <article class="catalog-card">
+                            <span class="material-symbols-outlined">restaurant</span>
+                            <strong>Degustación Local</strong>
+                            <p>Tortillas, miel, fruta de temporada y recetas caseras.</p>
+                        </article>
+                    </div>
+                    <div class="alert-box">
+                        <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+                        <p><strong>Nota de seguridad:</strong> Implementar protocolo estricto de alergias alimentarias antes de cada degustación.</p>
+                    </div>
+                </article>
+            </div>
+
+            <article class="panel-card panel-card--location">
+                <h2 class="panel-card__title">
+                    <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                    Ubicación
+                </h2>
+                <div class="bento-grid bento-grid--location">
+                    <div class="bento-card bento-card--location">
+                        <span class="bento-card__icon material-symbols-outlined">location_on</span>
+                        <div class="bento-card__body">
+                            <h3 class="bento-card__title">Dirección</h3>
+                            <p class="bento-card__text">Izamal, Yucatán, México</p>
+                        </div>
+                    </div>
+                    <div class="bento-card bento-card--location">
+                        <span class="bento-card__icon material-symbols-outlined">schedule</span>
+                        <div class="bento-card__body">
+                            <h3 class="bento-card__title">Horario</h3>
+                            <p class="bento-card__text">8:00 – 17:00 · Solo con reservación</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="map-mini" class="map-mini" aria-label="Mapa de Izamal"></div>
+            </article>
+            <section class="location section" style="opacity: 1; transform: none;">
             <div class="section-header">
                 <span class="material-symbols-outlined section-icon">location_on</span>
                 <h2>Our Location</h2>
@@ -303,39 +613,79 @@
                 
                 <div class="image-container map-container">
                     <!-- The main map is in the background (fixed), but we can highlight here -->
-                    <img src="assets/bgc_ai_img_5.png" 
-                        alt="Aerial view of Izamal and surrounding area near Nicte-Ha ranch" 
-                        loading="lazy">
+                    <img src="assets/bgc_ai_img_5.png" alt="Aerial view of Izamal and surrounding area near Nicte-Ha ranch" loading="lazy">
                     <div class="image-caption">Izamal, Yucatán — Where history and nature meet</div>
                 </div>
             </div>
         </section>
+        </section>
 
-        <!-- Contact & Reservations -->
-        <section class="section contact">
+        <!-- FINANZAS -->
+        <section id="panel-finanzas" class="tab-panel" role="tabpanel" aria-labelledby="tab-finanzas" hidden>
+            <div class="bento-grid bento-grid--finance">
+                <article class="panel-card">
+                    <h2 class="panel-card__title">
+                        <span class="material-symbols-outlined" aria-hidden="true">savings</span>
+                        Experiencia y Reservación
+                    </h2>
+                    <ul class="progress-list" role="list">
+                        <li>
+                            <div class="progress-list__head"><span>Visita familiar (medio día)</span><span>desde $650 MXN</span></div>
+                            <div class="progress-list__bar"><span style="width:65%;background:#228B22"></span></div>
+                        </li>
+                        <li>
+                            <div class="progress-list__head"><span>Taller + degustación</span><span>desde $850 MXN</span></div>
+                            <div class="progress-list__bar"><span style="width:45%;background:#00BFFF"></span></div>
+                        </li>
+                        <li>
+                            <div class="progress-list__head"><span>Grupos escolares</span><span>Cotización</span></div>
+                            <div class="progress-list__bar"><span style="width:30%;background:#DAA520"></span></div>
+                        </li>
+                    </ul>
+                    <div class="breakeven-box">
+                        <span>Reservación recomendada con:</span>
+                        <strong>3 – 7 días de anticipación</strong>
+                        <p>Capacidad limitada para mantener la experiencia íntima y segura.</p>
+                    </div>
+                </article>
+                <article class="panel-card panel-card--simulator">
+                    <h2 class="panel-card__title">Simulador de Visita</h2>
+                    <label class="sim-label" for="visitors-range">Visitantes al mes (referencia)</label>
+                    <output class="sim-output" id="visitors-output" for="visitors-range">4</output>
+                    <input type="range" id="visitors-range" min="1" max="20" value="4" step="1">
+                    <label class="sim-label" for="ticket-input">Ticket promedio (MXN)</label>
+                    <input type="number" id="ticket-input" class="sim-input" value="650" min="400" max="2000" step="50">
+                    <p class="sim-result-label">Ingreso estimado por visita grupal</p>
+                    <p class="sim-result" id="sim-result">$2,600</p>
+                </article>
+            </div>
+
+            <section class="section contact" style="opacity: 1; transform: none;">
             <h2>Book Your Visit</h2>
-            <form id="contact-form" novalidate>
+            <form id="contact-form" novalidate="">
                 <label for="contact-name">Your name</label>
-                <input id="contact-name" name="name" type="text" placeholder="Ana Torres" autocomplete="name" required>
+                <input id="contact-name" name="name" type="text" placeholder="Ana Torres" autocomplete="name" required="">
                 <label for="contact-email">Email</label>
-                <input id="contact-email" name="email" type="email" placeholder="ana@example.com" autocomplete="email" required>
+                <input id="contact-email" name="email" type="email" placeholder="ana@example.com" autocomplete="email" required="">
                 <label for="contact-message">Visit details</label>
-                <textarea id="contact-message" name="message" placeholder="Number of people, preferred date, interests..." required></textarea>
+                <textarea id="contact-message" name="message" placeholder="Number of people, preferred date, interests..." required=""></textarea>
                 <button type="submit">Send via WhatsApp</button>
             </form>
             <p>WhatsApp: <a href="https://wa.me/5219983374019" target="_blank" rel="noopener noreferrer">+52 1 998 337 4019</a></p>
             <p>Email: <a href="mailto:contacto@nicteha.com">contacto@nicteha.com</a></p>
         </section>
+        </section>
     </main>
 
-    <footer>
-        <p>Family-owned ranch in Izamal, Yucatán • © 2026 Nicte-Ha</p>
-        <p>Developed with ❤️ by Felipe Espinoza & Burgos Family</p>
+    <footer class="site-footer">
+        <p>Rancho familiar en Izamal, Yucatán · © 2026 Nicte-Ha</p>
+        <p>Desarrollado con ❤️ por Felipe Espinoza &amp; Familia Burgos</p>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="script.js"></script>
 </body>
 </html>
